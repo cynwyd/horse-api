@@ -1,0 +1,36 @@
+# Git metadata
+.git
+.gitignore
+.gitmodules
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+DOCKER.md
+
+# Test files
+tests/
+test_*.py
+*_test.py
