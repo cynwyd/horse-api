@@ -1,0 +1,47 @@
+# horse-api Docker Instructions
+
+FastAPI service (Python 3, uvicorn) running on port 8000 as a non-root user (`appuser`).
+
+## Build
+
+```
+# From the root of the extracted source archive:
+docker build -t horse-api .
+```
+
+## Run
+
+```
+docker run --rm -p 8000:8000 horse-api
+```
+
+Test the service:
+
+```
+curl http://localhost:8000/
+```
+
+Expected response:
+
+```
+{"status":"healthy","message":"Hello from inside the container!"}
+```
+
+## Details
+
+- Base image: `public.ecr.aws/amazonlinux/amazonlinux:2023`
+- Exposed port: `8000` (HTTP). Suggested health check path: `/` (expects HTTP 200).
+- A `/app/VERSION` file containing the image build timestamp (UTC) is included in the image.
+  Read it with `docker run --rm horse-api cat /app/VERSION`.
+- Service name: `api-yfv5t`.
+- The application listens on `0.0.0.0` so it is reachable from outside the container.
+
+## Environment variables
+
+The application does not require any environment variables.
+
+## Secrets
+
+The application has no secrets. If secrets are added later, use AWS Secrets Manager with
+[ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html)
+or [EKS](https://docs.aws.amazon.com/eks/latest/userguide/security-k8s.html) rather than baking them into the image.
