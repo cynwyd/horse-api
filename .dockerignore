@@ -1,0 +1,11 @@
+.git
+.gitmodules
+.gitignore
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+DOCKER.md
+Dockerfile
+.dockerignore
